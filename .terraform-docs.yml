@@ -1,0 +1,13 @@
+# Auto-generates the inputs/outputs tables for a module.
+# Run from a module folder, e.g.:
+#   cd modules/networking
+#   terraform-docs -c ../../.terraform-docs.yml .
+formatter: "markdown table"
+
+output:
+  file: "README.md"
+  mode: inject
+
+sort:
+  enabled: true
+  by: name
