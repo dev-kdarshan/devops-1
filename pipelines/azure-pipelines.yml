@@ -4,7 +4,16 @@
 # Run it manually: Pipelines > Run pipeline > pick the environment.
 
 trigger: none
-pr: none
+
+pr:
+  branches:
+    include:
+      - master
+  paths:
+    include:
+      - terraform/*
+      - modules/*
+      - pipelines/*
 
 parameters:
   - name: environment
@@ -102,6 +111,7 @@ stages:
   - stage: Apply
     displayName: Apply (needs approval)
     dependsOn: Plan
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     jobs:
       - deployment: Apply
         displayName: Terraform apply
