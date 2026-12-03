@@ -1,22 +1,37 @@
 # Terraform working files
 .terraform/
+.terraform.tfstate.lock.info
 *.tfstate
 *.tfstate.*
 *.tfplan
 tfplan
 crash.log
+crash.*.log
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+.terraformrc
+terraform.rc
 
-# Secrets (never commit)
-secrets.tfvars
+# tfvars: ignore all by default, then allow only the per-environment files.
+# A stray terraform.tfvars or *.auto.tfvars could hold personal values
+# (your IP, keys), so it can never be committed by accident.
+*.tfvars
+*.tfvars.json
+!terraform/env/*.tfvars
+# ...and keep secret-style names ignored even inside env/
+secrets*.tfvars
 *.auto.tfvars
+
+# Keys and secrets (never commit)
 *.pem
+*.key
 id_rsa*
 id_ed25519*
 !*.pub
+.env
+.env.*
 
 # Editor / OS
 .vscode/
