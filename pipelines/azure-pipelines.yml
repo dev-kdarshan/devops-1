@@ -16,7 +16,7 @@ parameters:
       - prod
 
 variables:
-  terraformVersion: '1.9.8'
+  terraformVersion: '1.17.2'
   serviceConnection: 'sc-azure-free-vm' # name of your Azure service connection (Workload Identity federation)
   tfDir: '$(System.DefaultWorkingDirectory)/terraform'
   stateKey: 'free-vm/${{ parameters.environment }}.tfstate'
