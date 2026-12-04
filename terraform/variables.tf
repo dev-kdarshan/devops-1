@@ -1,10 +1,10 @@
 variable "environment" {
-  description = "Environment name."
+  description = "Deployment environment."
   type        = string
 
   validation {
-    condition     = contains(["dev", "prod"], var.environment)
-    error_message = "environment must be dev or prod."
+    condition     = contains(["dev", "qa", "prod"], var.environment)
+    error_message = "environment must be one of: dev, qa, prod."
   }
 }
 
@@ -14,9 +14,14 @@ variable "location" {
   default     = "centralindia"
 }
 
-variable "resource_group_name" {
-  description = "Resource group created for this environment."
+variable "location_code" {
+  description = "Short region identifier used by the naming module, for example cin for Central India."
   type        = string
+
+  validation {
+    condition     = can(regex("^[a-z0-9]{2,6}$", var.location_code))
+    error_message = "location_code must be 2-6 lowercase alphanumeric characters."
+  }
 }
 
 variable "vnet_cidr" {
