@@ -9,19 +9,19 @@ and deployed by an Azure DevOps pipeline. Learning project.
 modules/networking   VNet, subnet, NSG (SSH only), public IP, NIC
 modules/linux-vm     Linux VM, OS disk, SSH key login
 terraform/           The folder you run Terraform in. Creates the resource group
-                     and calls the modules. deployments/*.tfvars hold per-environment values
+                     and calls the modules. deployments/<environment>/<environment>.tfvars hold per-environment values
 pipelines/           Azure DevOps pipeline (Validate -> Plan -> Approve -> Apply)
 ```
 
-Value flow: `deployments/dev.tfvars` -> `terraform/variables.tf` -> `main.tf` (module call)
+Value flow: `deployments/dev/dev.tfvars` -> `terraform/variables.tf` -> `main.tf` (module call)
 -> module `variables.tf` -> module `main.tf`. Module outputs flow back
 (`module.networking.network_interface_id` -> `linux_vm`).
 
 Environment configurations live in `terraform/deployments/`:
 
-- `dev.tfvars` — development settings and `free-vm/dev.tfstate`
-- `qa.tfvars` — QA settings and `free-vm/qa.tfstate`
-- `prod.tfvars` — production settings and `free-vm/prod.tfstate`
+- `dev/dev.tfvars` — development settings and `free-vm/dev.tfstate`
+- `qa/qa.tfvars` — QA settings and `free-vm/qa.tfstate`
+- `prod/prod.tfvars` — production settings and `free-vm/prod.tfstate`
 
 The pipeline selects the matching `.tfvars` file and remote state key from the
 `environment` parameter. The Storage Account, container and backend are shared;
@@ -60,7 +60,7 @@ export TF_VAR_allowed_ssh_cidr="<your-public-ip>/32"
 
 cd terraform
 terraform init -backend-config="key=free-vm/dev.tfstate"
-terraform plan  -var-file=deployments/dev.tfvars
+terraform plan  -var-file=deployments/dev/dev.tfvars
 terraform apply -var-file=deployments/dev.tfvars
 ```
 
