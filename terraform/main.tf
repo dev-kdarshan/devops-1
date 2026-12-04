@@ -1,7 +1,16 @@
-# Root module: only creates the resource group and calls the modules.
+# Root module: creates the environment resource group and composes reusable modules.
+
+module "naming" {
+  source = "../modules/naming"
+
+  workload      = "devops"
+  environment   = var.environment
+  location_code = "cin"
+  instance      = "001"
+}
 
 resource "azurerm_resource_group" "main" {
-  name     = var.resource_group_name
+  name     = module.naming.resource_group_name
   location = var.location
   tags     = local.tags
 }
@@ -11,21 +20,21 @@ module "networking" {
 
   location            = var.location
   resource_group_name = azurerm_resource_group.main.name
-  vnet_name           = local.names.vnet
+  vnet_name           = module.naming.virtual_network_name
   vnet_cidr           = var.vnet_cidr
-  subnet_name         = local.names.subnet
+  subnet_name         = module.naming.subnet_name
   subnet_cidr         = var.subnet_cidr
-  nsg_name            = local.names.nsg
+  nsg_name            = module.naming.network_security_group_name
   allowed_ssh_cidr    = var.allowed_ssh_cidr
-  nic_name            = local.names.nic
-  public_ip_name      = local.names.public_ip
+  nic_name            = module.naming.network_interface_name
+  public_ip_name      = module.naming.public_ip_name
   tags                = local.tags
 }
 
 module "linux_vm" {
   source = "../modules/linux-vm"
 
-  name                 = local.names.vm
+  name                 = module.naming.virtual_machine_name
   location             = var.location
   resource_group_name  = azurerm_resource_group.main.name
   size                 = var.vm_size
