@@ -1,7 +1,6 @@
 # Azure DevOps pipeline for azure-free-vm
-# Flow: Validate -> Plan -> Apply. Apply waits for a manual approval that you
-# configure on the Azure DevOps Environment (see README).
-# Run it manually: Pipelines > Run pipeline > pick the environment.
+# Flow: Validate -> Plan -> Apply. Apply waits for manual approval configured
+# on the Azure DevOps Environment. Run manually and select the target environment.
 
 trigger: none
 
@@ -22,15 +21,17 @@ parameters:
     default: dev
     values:
       - dev
+      - qa
       - prod
 
 variables:
   terraformVersion: '1.17.2'
-  serviceConnection: 'sc-azure-free-vm' # name of your Azure service connection (Workload Identity federation)
+  serviceConnection: 'sc-azure-free-vm' # Azure service connection using Workload Identity federation
   tfDir: '$(System.DefaultWorkingDirectory)/terraform'
+  # Each environment has an independent state blob in the same existing container.
   stateKey: 'free-vm/${{ parameters.environment }}.tfstate'
   varFile: 'env/${{ parameters.environment }}.tfvars'
-  # Set these two in the pipeline UI (Edit > Variables), not in this file:
+  # Set these in the pipeline UI (Edit > Variables), not in this file:
   #   SSH_PUBLIC_KEY    contents of your id_ed25519.pub
   #   ALLOWED_SSH_CIDR  your public IP with /32, e.g. 203.0.113.10/32
 
@@ -106,8 +107,8 @@ stages:
               artifact: tfplan
 
   # ------------------------------------------------------------------- Apply
-  # A deployment job tied to an Environment. Add "Approvals" on that Environment
-  # and the pipeline pauses here until someone approves.
+  # Apply is intentionally restricted to master and gated by an Azure DevOps
+  # Environment approval. Configure an environment for each target below.
   - stage: Apply
     displayName: Apply (needs approval)
     dependsOn: Plan
