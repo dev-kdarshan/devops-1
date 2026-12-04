@@ -5,7 +5,7 @@ module "naming" {
 
   workload      = "devops"
   environment   = var.environment
-  location_code = "cin"
+  location_code = var.location_code
   instance      = "001"
 }
 
