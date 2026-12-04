@@ -1,10 +1,10 @@
 variable "environment" {
-  description = "Environment name."
+  description = "Deployment environment."
   type        = string
 
   validation {
-    condition     = contains(["dev", "prod"], var.environment)
-    error_message = "environment must be dev or prod."
+    condition     = contains(["dev", "qa", "prod"], var.environment)
+    error_message = "environment must be one of: dev, qa, prod."
   }
 }
 
@@ -12,11 +12,6 @@ variable "location" {
   description = "Azure region."
   type        = string
   default     = "centralindia"
-}
-
-variable "resource_group_name" {
-  description = "Resource group created for this environment."
-  type        = string
 }
 
 variable "vnet_cidr" {
