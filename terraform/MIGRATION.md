@@ -17,11 +17,11 @@ must not be treated as a cosmetic rename.
 
 Environment-specific variable files are stored in `terraform/deployments/`:
 
-- `dev.tfvars`
-- `qa.tfvars`
-- `prod.tfvars`
+- `dev/dev.tfvars`
+- `qa/qa.tfvars`
+- `prod/prod.tfvars`
 
-The Azure DevOps pipeline selects `deployments/<environment>.tfvars` based on
+The Azure DevOps pipeline selects `deployments/<environment>/<environment>.tfvars` based on
 the environment parameter. Keep the file names aligned with the supported
 `dev`, `qa`, and `prod` values.
 
