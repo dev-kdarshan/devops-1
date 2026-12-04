@@ -10,9 +10,9 @@ pr:
       - master
   paths:
     include:
-      - terraform/*
-      - modules/*
-      - pipelines/*
+      - terraform/**
+      - modules/**
+      - pipelines/**
 
 parameters:
   - name: environment
