@@ -14,6 +14,16 @@ variable "location" {
   default     = "centralindia"
 }
 
+variable "location_code" {
+  description = "Short region identifier used by the naming module, for example cin for Central India."
+  type        = string
+
+  validation {
+    condition     = can(regex("^[a-z0-9]{2,6}$", var.location_code))
+    error_message = "location_code must be 2-6 lowercase alphanumeric characters."
+  }
+}
+
 variable "vnet_cidr" {
   description = "Virtual network address space."
   type        = string
