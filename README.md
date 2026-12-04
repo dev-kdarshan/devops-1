@@ -9,13 +9,26 @@ and deployed by an Azure DevOps pipeline. Learning project.
 modules/networking   VNet, subnet, NSG (SSH only), public IP, NIC
 modules/linux-vm     Linux VM, OS disk, SSH key login
 terraform/           The folder you run Terraform in. Creates the resource group
-                     and calls the modules. env/*.tfvars hold per-environment values
+                     and calls the modules:
+                     deployments/dev/dev.tfvars
+                     deployments/qa/qa.tfvars
+                     deployments/prod/prod.tfvars
 pipelines/           Azure DevOps pipeline (Validate -> Plan -> Approve -> Apply)
 ```
 
-Value flow: `env/dev.tfvars` -> `terraform/variables.tf` -> `main.tf` (module call)
+Value flow: `deployments/dev/dev.tfvars` -> `terraform/variables.tf` -> `main.tf` (module call)
 -> module `variables.tf` -> module `main.tf`. Module outputs flow back
 (`module.networking.network_interface_id` -> `linux_vm`).
+
+Environment configurations live in `terraform/deployments/`:
+
+- `dev/dev.tfvars` — development settings and `free-vm/dev.tfstate`
+- `qa/qa.tfvars` — QA settings and `free-vm/qa.tfstate`
+- `prod/prod.tfvars` — production settings and `free-vm/prod.tfstate`
+
+The pipeline selects the matching `.tfvars` file and remote state key from the
+`environment` parameter. The Storage Account, container and backend are shared;
+only the state blob key differs by environment.
 
 ## 1. One-time: create the state storage (by hand, not Terraform)
 
@@ -50,8 +63,8 @@ export TF_VAR_allowed_ssh_cidr="<your-public-ip>/32"
 
 cd terraform
 terraform init -backend-config="key=free-vm/dev.tfstate"
-terraform plan  -var-file=env/dev.tfvars
-terraform apply -var-file=env/dev.tfvars
+terraform plan  -var-file=deployments/dev/dev.tfvars
+terraform apply -var-file=deployments/dev.tfvars
 ```
 
 Before the first commit run `terraform fmt -recursive` (the pipeline fails on
@@ -83,6 +96,6 @@ ssh azureadmin@<public ip from the terraform output>
 - Only free-tier VM sizes are accepted (validated in the `linux-vm` module).
 - The Standard static public IP is likely billed. Check Cost analysis.
 - Set a budget alert in Cost Management.
-- When you finish practising: `terraform destroy -var-file=env/dev.tfvars`
+- When you finish practising: `terraform destroy -var-file=deployments/dev/dev.tfvars`
   (from `terraform/`, after `init`). The state storage account is separate and
   not removed by this.
