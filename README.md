@@ -9,7 +9,10 @@ and deployed by an Azure DevOps pipeline. Learning project.
 modules/networking   VNet, subnet, NSG (SSH only), public IP, NIC
 modules/linux-vm     Linux VM, OS disk, SSH key login
 terraform/           The folder you run Terraform in. Creates the resource group
-                     and calls the modules. deployments/<environment>/<environment>.tfvars hold per-environment values
+                     and calls the modules:
+                     deployments/dev/dev.tfvars
+                     deployments/qa/qa.tfvars
+                     deployments/prod/prod.tfvars
 pipelines/           Azure DevOps pipeline (Validate -> Plan -> Approve -> Apply)
 ```
 
@@ -93,6 +96,6 @@ ssh azureadmin@<public ip from the terraform output>
 - Only free-tier VM sizes are accepted (validated in the `linux-vm` module).
 - The Standard static public IP is likely billed. Check Cost analysis.
 - Set a budget alert in Cost Management.
-- When you finish practising: `terraform destroy -var-file=deployments/dev.tfvars`
+- When you finish practising: `terraform destroy -var-file=deployments/dev/dev.tfvars`
   (from `terraform/`, after `init`). The state storage account is separate and
   not removed by this.
