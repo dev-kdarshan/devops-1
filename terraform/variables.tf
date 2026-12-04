@@ -58,7 +58,6 @@ variable "os_disk_size_gb" {
   default     = 64
 }
 
-# Not in the tfvars files. Passed at run time (TF_VAR_... or pipeline variables).
 variable "ssh_public_key" {
   description = "SSH public key for the admin user."
   type        = string

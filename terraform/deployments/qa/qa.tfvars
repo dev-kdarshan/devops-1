@@ -1,5 +1,4 @@
-# QA values. Use a separate state key: free-vm/qa.tfstate.
-# ssh_public_key and allowed_ssh_cidr are passed at run time.
+# QA values. ssh_public_key and allowed_ssh_cidr are passed at run time.
 environment     = "qa"
 location        = "australiaeast"
 location_code   = "aue"

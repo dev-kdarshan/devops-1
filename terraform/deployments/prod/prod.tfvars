@@ -1,4 +1,4 @@
-# Prod values. Prepared for learning; not deployed.
+# Prod values. ssh_public_key and allowed_ssh_cidr are passed at run time.
 environment     = "prod"
 location        = "eastasia"
 location_code   = "eas"

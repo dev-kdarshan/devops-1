@@ -1,5 +1,3 @@
-# Network layer for the VM: VNet, subnet, NSG (SSH only), public IP and NIC.
-
 resource "azurerm_virtual_network" "this" {
   name                = var.vnet_name
   location            = var.location
@@ -15,7 +13,6 @@ resource "azurerm_subnet" "this" {
   address_prefixes     = [var.subnet_cidr]
 }
 
-# Azure's default rules already deny other inbound traffic and allow outbound.
 resource "azurerm_network_security_group" "this" {
   name                = var.nsg_name
   location            = var.location

@@ -1,5 +1,3 @@
-# Root module: creates the environment resource group and composes reusable modules.
-
 module "naming" {
   source = "../modules/naming"
 

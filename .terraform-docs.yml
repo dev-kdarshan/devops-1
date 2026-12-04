@@ -1,7 +1,3 @@
-# Auto-generates the inputs/outputs tables for a module.
-# Run from a module folder, e.g.:
-#   cd modules/networking
-#   terraform-docs -c ../../.terraform-docs.yml .
 formatter: "markdown table"
 
 output:
@@ -11,3 +7,9 @@ output:
 sort:
   enabled: true
   by: name
+
+
+# Auto-generates the inputs/outputs tables for a module.
+# Run from a module folder,
+#   cd modules/networking
+#   terraform-docs -c ../../.terraform-docs.yml .

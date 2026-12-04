@@ -1,5 +1,3 @@
-# The OS image is a private detail of this module: callers cannot change it.
-# B-series v2 sizes only boot Generation 2 images, hence the "-gen2" SKU.
 locals {
   image = {
     publisher = "Canonical"
